@@ -1,6 +1,6 @@
 <template>
 	<div class="no-scrollbar flex-1 overflow-auto">
-		<section class="m-auto mb-24 flex h-fit w-3/4 max-w-6xl flex-col pt-5">
+		<section class="m-auto mb-24 flex h-fit w-full max-w-6xl flex-col px-3.5 pt-5 lg:w-3/4 lg:px-0">
 			<!-- pages -->
 			<div>
 				<div v-if="!webPages.data?.length && !searchFilter && !activeFilterCount" class="col-span-full">
@@ -49,11 +49,13 @@
 				{{ __("Load More") }}
 			</Button>
 		</section>
+		<PageActionsDropdown v-if="actionsPage" v-model:open="showPageActions" :page="actionsPage" />
 	</div>
 </template>
 
 <script setup lang="ts">
 import { __ } from "@/translation";
+import PageActionsDropdown from "@/components/PageActionsDropdown.vue";
 import PageCard from "@/components/PageCard.vue";
 import PageListItem from "@/components/PageListItem.vue";
 import RouteTreeView from "@/components/RouteTreeView.vue";
@@ -197,6 +199,8 @@ const loadMore = () => {
 };
 
 const firstHold = ref(false);
+const actionsPage = ref<BuilderPage | null>(null);
+const showPageActions = ref(false);
 
 const handleClick = (e: MouseEvent, page: BuilderPage) => {
 	if (selectionMode.value) {
@@ -228,6 +232,12 @@ const handleClick = (e: MouseEvent, page: BuilderPage) => {
 			selectedPages.value.clear();
 			togglePageSelection(page);
 		}
+	} else if (builderStore.isSmallScreen) {
+		// the editor does not open on a small screen, so a tap shows the page's actions
+		e.preventDefault();
+		e.stopPropagation();
+		actionsPage.value = page;
+		showPageActions.value = true;
 	} else {
 		capture("builder_page_opened", { page_name: page.page_name });
 	}

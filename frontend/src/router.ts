@@ -77,9 +77,31 @@ const routes = [
 		component: () => import("@/pages/PageBuilderDashboard.vue"),
 	},
 	{
+		// the list of plugin views, for the single plugin tab on a phone
+		path: "/dashboard",
+		name: "dashboard-items",
+		beforeEnter: [validateVisit, personaSurveyFirst],
+		component: () => import("@/pages/PageBuilderDashboard.vue"),
+	},
+	{
 		path: "/dashboard/:item/:path(.*)*",
 		name: "dashboard-item",
 		// a dashboard view is the dashboard too, so a user who owes the survey goes there first
+		beforeEnter: [validateVisit, personaSurveyFirst],
+		component: () => import("@/pages/PageBuilderDashboard.vue"),
+	},
+	{
+		path: "/settings",
+		name: "settings",
+		meta: { settings: true },
+		beforeEnter: [validateVisit, personaSurveyFirst],
+		component: () => import("@/pages/PageBuilderDashboard.vue"),
+	},
+	{
+		// a name apart from "settings", so the Settings tab on a pane goes back to the list
+		path: "/settings/:pane",
+		name: "settings-pane",
+		meta: { settings: true },
 		beforeEnter: [validateVisit, personaSurveyFirst],
 		component: () => import("@/pages/PageBuilderDashboard.vue"),
 	},
