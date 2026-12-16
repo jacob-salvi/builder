@@ -1,6 +1,7 @@
 <template>
 	<div
 		class="toolbar flex h-12 items-center justify-end border-b-[1px] border-outline-gray-1 bg-surface-base p-2 px-3 py-1">
+		<img v-if="builderStore.isSmallScreen" :src="builderLogo" alt="Builder" class="mr-auto size-7" />
 		<div class="flex gap-2">
 			<Button
 				variant="solid"
@@ -16,6 +17,9 @@
 <script setup lang="ts">
 import { __ } from "@/translation";
 import { useDashboardState } from "@/composables/useDashboardState";
+import useBuilderStore from "@/stores/builderStore";
+import builderLogo from "/builder_logo.png";
 
+const builderStore = useBuilderStore();
 const { showTemplatesDialog } = useDashboardState();
 </script>

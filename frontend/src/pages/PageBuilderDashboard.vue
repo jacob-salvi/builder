@@ -1,6 +1,6 @@
 <template>
 	<div class="flex h-screen">
-		<DashboardSidebar></DashboardSidebar>
+		<DashboardSidebar v-if="!builderStore.isSmallScreen"></DashboardSidebar>
 		<div v-if="activeItem" class="flex w-full flex-1 flex-col overflow-hidden">
 			<component
 				:is="activeItem.component"
@@ -33,6 +33,7 @@ import DashboardSidebar from "@/components/DashboardSidebar.vue";
 import DashboardToolbar from "@/components/DashboardToolbar.vue";
 import TemplatesDialog from "@/components/Templates/TemplatesDialog.vue";
 import router from "@/router";
+import useBuilderStore from "@/stores/builderStore";
 import { __ } from "@/translation";
 import { prefetchBuilderSettings, prefetchTemplateGallery } from "@/utils/prefetch";
 import { shareScreen } from "@/utils/sharedScreen";
@@ -40,6 +41,7 @@ import { computed, onMounted } from "vue";
 import { useRoute } from "vue-router";
 
 const route = useRoute();
+const builderStore = useBuilderStore();
 shareScreen(() => "dashboard");
 const activeItem = computed(() =>
 	dashboardItems.visible.value.find((item) => item.name === route.params.item),
