@@ -17,7 +17,7 @@
 		</div>
 		<div v-else class="flex w-full flex-1 flex-col overflow-hidden">
 			<DashboardToolbar class="sticky top-0" />
-			<DashboardHead />
+			<DashboardHead v-if="!builderStore.isSmallScreen" />
 			<DashboardContent />
 		</div>
 	</div>

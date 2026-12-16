@@ -11,10 +11,11 @@
 				<div v-else-if="!webPages.data?.length" class="col-span-full">
 					<p class="px-3 text-base text-gray-500">{{ __("No matching pages found.") }}</p>
 				</div>
+				<div v-if="layout === 'feed'" class="flex flex-col gap-3">
+					<PageFeedItem v-for="page in webPages.data" :key="page.page_name" :page="page" />
+				</div>
 				<!-- grid -->
-				<div
-					class="grid-col grid gap-3 auto-fill-[210px] max-lg:gap-0 max-lg:auto-fill-[150px]"
-					v-if="displayType === 'grid'">
+				<div class="grid-col grid gap-3 auto-fill-[210px]" v-if="layout === 'grid'">
 					<PageCard
 						v-for="page in webPages.data"
 						:selected="selectedPages.has(page.name)"
@@ -24,7 +25,7 @@
 						v-on-click-and-hold="() => enableSelectionMode(page)"></PageCard>
 				</div>
 				<!-- list -->
-				<div v-if="displayType === 'list'">
+				<div v-if="layout === 'list'">
 					<PageListItem
 						@click.capture="($event: MouseEvent) => handleClick($event, page)"
 						v-for="page in webPages.data"
@@ -34,7 +35,7 @@
 						v-on-click-and-hold="() => enableSelectionMode(page)"></PageListItem>
 				</div>
 				<!-- tree -->
-				<div v-if="displayType === 'tree'">
+				<div v-if="layout === 'tree'">
 					<RouteTreeView
 						ref="routeTreeRef"
 						class="pl-2 pr-3"
@@ -45,7 +46,7 @@
 			<Button
 				class="m-auto mt-12 w-fit text-sm"
 				@click="loadMore"
-				v-if="webPages.data?.length && webPages.hasNextPage && displayType !== 'tree'"
+				v-if="webPages.data?.length && webPages.hasNextPage && layout !== 'tree'"
 				variant="subtle"
 				size="sm">
 				{{ __("Load More") }}
@@ -57,6 +58,7 @@
 <script setup lang="ts">
 import { __ } from "@/translation";
 import PageCard from "@/components/PageCard.vue";
+import PageFeedItem from "@/components/PageFeedItem.vue";
 import PageListItem from "@/components/PageListItem.vue";
 import RouteTreeView from "@/components/RouteTreeView.vue";
 import { useDashboardState } from "@/composables/useDashboardState";
@@ -67,7 +69,7 @@ import { BuilderPage } from "@/types/doctypes";
 import { watchDebounced } from "@vueuse/core";
 import { useKeyboardShortcut } from "frappe-ui";
 import { useTelemetry } from "@framework/ui/telemetry";
-import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch } from "vue";
 
 const routeTreeRef = ref<InstanceType<typeof RouteTreeView>>();
 
@@ -86,6 +88,8 @@ const {
 	expandTreeFn,
 	collapseTreeFn,
 } = useDashboardState();
+
+const layout = computed(() => (builderStore.isSmallScreen ? "feed" : displayType.value));
 
 onActivated(() => {
 	builderStore.realtime.doctype_subscribe("Builder Page");
