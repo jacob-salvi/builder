@@ -36,7 +36,7 @@
 							icon="lucide-more-horizontal"
 							size="sm"
 							variant="ghost"
-							class="!text-ink-gray-5 opacity-0 hover:!text-ink-gray-9 focus-visible:opacity-100 group-hover:opacity-100"
+							class="!text-ink-gray-5 opacity-0 hover:!text-ink-gray-9 focus-visible:opacity-100 group-hover:opacity-100 max-lg:hidden"
 							:class="{ '!opacity-100': selected || open }"
 							@click.stop></Button>
 					</PageActionsDropdown>

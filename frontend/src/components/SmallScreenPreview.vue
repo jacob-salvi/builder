@@ -3,6 +3,7 @@
 		<div class="flex items-center gap-2 border-b px-2 py-2">
 			<Button
 				variant="ghost"
+				size="md"
 				icon="lucide-arrow-left"
 				:tooltip="__('All Pages')"
 				@click="router.push({ name: 'home' })" />

@@ -1,6 +1,6 @@
 <template>
 	<div class="no-scrollbar flex-1 overflow-auto">
-		<section class="m-auto mb-24 flex h-fit w-3/4 max-w-6xl flex-col pt-5">
+		<section class="m-auto mb-24 flex h-fit w-3/4 max-w-6xl flex-col pt-5 max-lg:w-full max-lg:pt-0">
 			<!-- pages -->
 			<div>
 				<div v-if="!webPages.data?.length && !searchFilter && !activeFilterCount" class="col-span-full">
@@ -12,7 +12,9 @@
 					<p class="px-3 text-base text-gray-500">{{ __("No matching pages found.") }}</p>
 				</div>
 				<!-- grid -->
-				<div class="grid-col grid gap-3 auto-fill-[210px]" v-if="displayType === 'grid'">
+				<div
+					class="grid-col grid gap-3 auto-fill-[210px] max-lg:gap-0 max-lg:auto-fill-[150px]"
+					v-if="displayType === 'grid'">
 					<PageCard
 						v-for="page in webPages.data"
 						:selected="selectedPages.has(page.name)"

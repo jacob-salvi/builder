@@ -1,5 +1,5 @@
 <template>
-	<div class="flex h-screen">
+	<div class="flex h-dvh">
 		<DashboardSidebar v-if="!builderStore.isSmallScreen"></DashboardSidebar>
 		<div v-if="activeItem" class="flex w-full flex-1 flex-col overflow-hidden">
 			<component
